@@ -20,7 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { FullPageSpinner } from "@/components/ui/spinner";
-import { formatCurrency, firebaseErrorMessage } from "@/lib/utils";
+import { formatCurrency, errorMessage } from "@/lib/utils";
 import type { Cafeteria, MenuItem } from "@/lib/types";
 import { Search, Plus, Clock, UtensilsCrossed, ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -84,7 +84,7 @@ export default function CafeteriaMenuPage() {
         toast.success(`Added ${item.name} to cart`);
       }
     } catch (err) {
-      toast.error("Couldn't add item", firebaseErrorMessage(err));
+      toast.error("Couldn't add item", errorMessage(err));
     } finally {
       setAdding(null);
     }
@@ -96,7 +96,7 @@ export default function CafeteriaMenuPage() {
       await forceAddItem(pending);
       toast.success(`Cart cleared and ${pending.name} added`);
     } catch (err) {
-      toast.error("Couldn't add item", firebaseErrorMessage(err));
+      toast.error("Couldn't add item", errorMessage(err));
     } finally {
       setPending(null);
     }

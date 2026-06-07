@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { OrderStatusBadge } from "@/components/status-badge";
 import { useToast } from "@/components/ui/toast";
 import { advanceKitchenStatus } from "@/services/orderService";
-import { formatDate, firebaseErrorMessage } from "@/lib/utils";
+import { formatDate, errorMessage } from "@/lib/utils";
 import type { Order } from "@/lib/types";
 import { Ticket, ChefHat, CheckCircle2, Soup } from "lucide-react";
 
@@ -37,7 +37,7 @@ export function KitchenOrderCard({ order }: { order: Order }) {
     try {
       await advanceKitchenStatus(order);
     } catch (err) {
-      toast.error("Couldn't update", firebaseErrorMessage(err));
+      toast.error("Couldn't update", errorMessage(err));
     } finally {
       setBusy(false);
     }

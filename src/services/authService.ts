@@ -1,14 +1,4 @@
-import {
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut as fbSignOut,
-  sendPasswordResetEmail,
-  updateProfile,
-  type User as FirebaseUser,
-} from "firebase/auth";
-import { serverTimestamp, setDoc, Timestamp } from "firebase/firestore";
-import { auth } from "@/lib/firebase/config";
-import { docRef, getOne } from "@/services/firestore";
+import { api } from "@/lib/api/client";
 import type { AppUser } from "@/lib/types";
 
 export interface RegisterInput {
@@ -18,66 +8,30 @@ export interface RegisterInput {
   password: string;
 }
 
-// Register a new customer: create the Auth account and the Firestore profile.
+// Register a new customer. The server creates the account and a session cookie.
 export async function registerCustomer(
   input: RegisterInput
 ): Promise<AppUser> {
-  const cred = await createUserWithEmailAndPassword(
-    auth,
-    input.email.trim(),
-    input.password
-  );
-  await updateProfile(cred.user, { displayName: input.name.trim() });
-
-  const profile: Omit<AppUser, "createdAt" | "updatedAt"> & {
-    createdAt: unknown;
-    updatedAt: unknown;
-  } = {
-    uid: cred.user.uid,
-    name: input.name.trim(),
-    email: input.email.trim(),
-    phone: input.phone.trim(),
-    role: "customer",
-    cafeteriaId: null,
-    profileImage: null,
-    notificationToken: null,
-    isActive: true,
-    createdAt: serverTimestamp(),
-    updatedAt: serverTimestamp(),
-  };
-
-  await setDoc(docRef("users", cred.user.uid), profile);
-  // Return an optimistic copy with a client timestamp for immediate use.
-  return { ...profile, createdAt: Timestamp.now(), updatedAt: Timestamp.now() } as AppUser;
+  const { user } = await api.post<{ user: AppUser }>("/api/auth/register", input);
+  return user;
 }
 
 export async function login(email: string, password: string): Promise<AppUser> {
-  const cred = await signInWithEmailAndPassword(
-    auth,
-    email.trim(),
-    password
-  );
-  const profile = await getOne<AppUser>("users", cred.user.uid);
-  if (!profile) {
-    throw new Error(
-      "Your account profile is missing. Please contact an administrator."
-    );
-  }
-  if (!profile.isActive) {
-    await fbSignOut(auth);
-    throw new Error("Your account has been deactivated.");
-  }
-  return profile;
+  const { user } = await api.post<{ user: AppUser }>("/api/auth/login", {
+    email,
+    password,
+  });
+  return user;
 }
 
 export async function logout(): Promise<void> {
-  await fbSignOut(auth);
+  await api.post("/api/auth/logout");
 }
 
-export async function resetPassword(email: string): Promise<void> {
-  await sendPasswordResetEmail(auth, email.trim());
-}
-
-export function currentFirebaseUser(): FirebaseUser | null {
-  return auth.currentUser;
+// Password reset by email isn't available without an email provider. Kept so
+// the forgot-password screen still functions; it surfaces a clear message.
+export async function resetPassword(_email: string): Promise<void> {
+  throw new Error(
+    "Password reset by email isn't available. Please contact an administrator to reset your password."
+  );
 }

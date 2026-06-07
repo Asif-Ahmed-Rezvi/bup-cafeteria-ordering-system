@@ -19,7 +19,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { useToast } from "@/components/ui/toast";
 import {
   formatCurrency,
-  firebaseErrorMessage,
+  errorMessage,
   isValidBdPhone,
 } from "@/lib/utils";
 import type { Cafeteria, SystemSettings } from "@/lib/types";
@@ -111,7 +111,7 @@ export default function CheckoutPage() {
       toast.success("Order placed!", "Now submit your payment details.");
       router.replace(`/orders/${orderId}`);
     } catch (err) {
-      setError(firebaseErrorMessage(err));
+      setError(errorMessage(err));
       setSubmitting(false);
     }
   }

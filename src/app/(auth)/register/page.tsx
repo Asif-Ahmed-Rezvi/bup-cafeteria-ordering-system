@@ -3,9 +3,10 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 import { registerCustomer } from "@/services/authService";
 import {
-  firebaseErrorMessage,
+  errorMessage,
   isValidBdPhone,
   isValidEmail,
 } from "@/lib/utils";
@@ -25,6 +26,7 @@ import { AlertCircle } from "lucide-react";
 export default function RegisterPage() {
   const router = useRouter();
   const toast = useToast();
+  const { refresh } = useAuth();
 
   const [form, setForm] = React.useState({
     name: "",
@@ -67,10 +69,11 @@ export default function RegisterPage() {
         phone: form.phone,
         password: form.password,
       });
+      await refresh();
       toast.success("Account created!", "Welcome to BUP Cafeteria.");
       router.replace("/cafeterias");
     } catch (err) {
-      setError(firebaseErrorMessage(err));
+      setError(errorMessage(err));
     } finally {
       setSubmitting(false);
     }

@@ -32,7 +32,7 @@ import { useToast } from "@/components/ui/toast";
 import {
   formatCurrency,
   formatDate,
-  firebaseErrorMessage,
+  errorMessage,
   isValidBdPhone,
   isValidTransactionId,
 } from "@/lib/utils";
@@ -339,7 +339,7 @@ function PaymentForm({
         "The cafeteria manager will verify it shortly."
       );
     } catch (err) {
-      setError(firebaseErrorMessage(err));
+      setError(errorMessage(err));
     } finally {
       setSubmitting(false);
     }
@@ -456,7 +456,7 @@ function CancelOrderButton({
                 toast.info("Order cancelled");
                 setOpen(false);
               } catch (err) {
-                toast.error("Couldn't cancel", firebaseErrorMessage(err));
+                toast.error("Couldn't cancel", errorMessage(err));
               } finally {
                 setBusy(false);
               }

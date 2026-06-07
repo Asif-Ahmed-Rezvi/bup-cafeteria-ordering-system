@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/components/ui/toast";
 import { FullPageSpinner } from "@/components/ui/spinner";
-import { firebaseErrorMessage } from "@/lib/utils";
+import { errorMessage } from "@/lib/utils";
 import { Save } from "lucide-react";
 
 export default function SystemSettingsPage() {
@@ -57,7 +57,7 @@ export default function SystemSettingsPage() {
       });
       toast.success("Settings saved");
     } catch (err) {
-      toast.error("Couldn't save", firebaseErrorMessage(err));
+      toast.error("Couldn't save", errorMessage(err));
     } finally {
       setSaving(false);
     }

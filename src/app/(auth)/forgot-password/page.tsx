@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { resetPassword } from "@/services/authService";
-import { firebaseErrorMessage, isValidEmail } from "@/lib/utils";
+import { errorMessage, isValidEmail } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -34,7 +34,7 @@ export default function ForgotPasswordPage() {
       await resetPassword(email);
       setSent(true);
     } catch (err) {
-      setError(firebaseErrorMessage(err));
+      setError(errorMessage(err));
     } finally {
       setSubmitting(false);
     }

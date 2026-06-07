@@ -1,14 +1,5 @@
-import {
-  getDoc,
-  onSnapshot,
-  serverTimestamp,
-  setDoc,
-  type Unsubscribe,
-} from "firebase/firestore";
-import { docRef } from "@/services/firestore";
+import { api } from "@/lib/api/client";
 import type { SystemSettings } from "@/lib/types";
-
-const SETTINGS_DOC = "global";
 
 export const DEFAULT_SETTINGS: Omit<SystemSettings, "updatedAt"> = {
   bkashNumber: "",
@@ -20,29 +11,16 @@ export const DEFAULT_SETTINGS: Omit<SystemSettings, "updatedAt"> = {
 };
 
 export async function getSettings(): Promise<SystemSettings | null> {
-  const snap = await getDoc(docRef("systemSettings", SETTINGS_DOC));
-  if (!snap.exists()) return null;
-  return snap.data() as SystemSettings;
-}
-
-export function subscribeToSettings(
-  cb: (settings: SystemSettings | null) => void
-): Unsubscribe {
-  return onSnapshot(
-    docRef("systemSettings", SETTINGS_DOC),
-    (snap) => cb(snap.exists() ? (snap.data() as SystemSettings) : null),
-    () => cb(null)
+  const { settings } = await api.get<{ settings: SystemSettings | null }>(
+    "/api/settings"
   );
+  return settings;
 }
 
 export async function saveSettings(
   data: Partial<Omit<SystemSettings, "updatedAt">>
 ): Promise<void> {
-  await setDoc(
-    docRef("systemSettings", SETTINGS_DOC),
-    { ...DEFAULT_SETTINGS, ...data, updatedAt: serverTimestamp() },
-    { merge: true }
-  );
+  await api.put("/api/settings", data);
 }
 
 // Effective service charge to apply to a new order given current settings.

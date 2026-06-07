@@ -23,7 +23,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
-import { firebaseErrorMessage } from "@/lib/utils";
+import { errorMessage } from "@/lib/utils";
 import type { Cafeteria } from "@/lib/types";
 import { Plus, Pencil, Store, MapPin } from "lucide-react";
 
@@ -116,7 +116,7 @@ export default function AdminCafeteriasPage() {
       setDialogOpen(false);
       await load();
     } catch (err) {
-      setError(firebaseErrorMessage(err));
+      setError(errorMessage(err));
     } finally {
       setSaving(false);
     }
@@ -128,7 +128,7 @@ export default function AdminCafeteriasPage() {
       await load();
       toast.info(c.active ? "Cafeteria deactivated" : "Cafeteria activated");
     } catch (err) {
-      toast.error("Couldn't update", firebaseErrorMessage(err));
+      toast.error("Couldn't update", errorMessage(err));
     }
   }
 

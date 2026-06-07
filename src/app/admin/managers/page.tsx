@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import {
-  firebaseErrorMessage,
+  errorMessage,
   isValidBdPhone,
   isValidEmail,
 } from "@/lib/utils";
@@ -133,7 +133,7 @@ export default function ManagerAssignmentPage() {
       setTarget(null);
       await load();
     } catch (err) {
-      setError(firebaseErrorMessage(err));
+      setError(errorMessage(err));
     } finally {
       setSaving(false);
     }

@@ -26,7 +26,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
-import { formatCurrency, firebaseErrorMessage } from "@/lib/utils";
+import { formatCurrency, errorMessage } from "@/lib/utils";
 import type { MenuItem } from "@/lib/types";
 import { Plus, Pencil, Trash2, UtensilsCrossed, Clock } from "lucide-react";
 
@@ -126,7 +126,7 @@ export default function ManagerMenuPage() {
       setDialogOpen(false);
       await reload();
     } catch (err) {
-      setError(firebaseErrorMessage(err));
+      setError(errorMessage(err));
     } finally {
       setSaving(false);
     }
@@ -137,7 +137,7 @@ export default function ManagerMenuPage() {
       await setMenuItemAvailable(item.id, !item.available);
       await reload();
     } catch (err) {
-      toast.error("Couldn't update", firebaseErrorMessage(err));
+      toast.error("Couldn't update", errorMessage(err));
     }
   }
 
@@ -149,7 +149,7 @@ export default function ManagerMenuPage() {
       setDeleteTarget(null);
       await reload();
     } catch (err) {
-      toast.error("Couldn't delete", firebaseErrorMessage(err));
+      toast.error("Couldn't delete", errorMessage(err));
     }
   }
 

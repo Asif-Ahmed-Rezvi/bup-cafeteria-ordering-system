@@ -23,7 +23,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
-import { firebaseErrorMessage } from "@/lib/utils";
+import { errorMessage } from "@/lib/utils";
 import type { Cafeteria, AppUser, UserRole } from "@/lib/types";
 import { Users, Search } from "lucide-react";
 
@@ -105,7 +105,7 @@ export default function AdminUsersPage() {
       setEditing(null);
       await load();
     } catch (err) {
-      setError(firebaseErrorMessage(err));
+      setError(errorMessage(err));
     } finally {
       setSaving(false);
     }
@@ -116,7 +116,7 @@ export default function AdminUsersPage() {
       await setUserActive(u.uid, !u.isActive);
       await load();
     } catch (err) {
-      toast.error("Couldn't update", firebaseErrorMessage(err));
+      toast.error("Couldn't update", errorMessage(err));
     }
   }
 

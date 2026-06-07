@@ -7,7 +7,7 @@ import { StatCard } from "@/components/dashboard-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { OrderStatusBadge } from "@/components/status-badge";
-import { formatCurrency, formatDate } from "@/lib/utils";
+import { formatCurrency, formatDate, toDate } from "@/lib/utils";
 import {
   CreditCard,
   ClipboardList,
@@ -23,7 +23,7 @@ export default function ManagerDashboard() {
     today.setHours(0, 0, 0, 0);
     const approved = orders.filter((o) => o.paymentStatus === "approved");
     const revenue = approved
-      .filter((o) => o.createdAt?.toDate?.() >= today)
+      .filter((o) => (toDate(o.createdAt)?.getTime() ?? 0) >= today.getTime())
       .reduce((sum, o) => sum + o.totalAmount, 0);
     const active = orders.filter((o) =>
       ["payment_approved", "preparing", "ready"].includes(o.orderStatus)

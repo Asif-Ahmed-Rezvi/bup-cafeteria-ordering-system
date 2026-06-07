@@ -1,9 +1,10 @@
-import { Timestamp } from "firebase/firestore";
-
 // ---------------------------------------------------------------------------
 // Shared domain types for the BUP Cafeteria platform.
-// All Firestore timestamps use the Firebase `Timestamp` type consistently.
+// Timestamps cross the API as ISO 8601 strings (Mongo stores real Dates; JSON
+// serialization turns them into strings). `ISODate` documents that intent.
 // ---------------------------------------------------------------------------
+
+export type ISODate = string;
 
 export type UserRole = "customer" | "manager" | "kitchen" | "superAdmin";
 
@@ -35,8 +36,8 @@ export interface AppUser {
   profileImage: string | null;
   notificationToken: string | null;
   isActive: boolean;
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
+  createdAt: ISODate;
+  updatedAt: ISODate;
 }
 
 export interface Cafeteria {
@@ -47,8 +48,8 @@ export interface Cafeteria {
   location: string;
   managerId: string | null;
   active: boolean;
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
+  createdAt: ISODate;
+  updatedAt: ISODate;
 }
 
 export interface Category {
@@ -58,8 +59,8 @@ export interface Category {
   description: string;
   active: boolean;
   sortOrder: number;
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
+  createdAt: ISODate;
+  updatedAt: ISODate;
 }
 
 export interface MenuItem {
@@ -72,8 +73,8 @@ export interface MenuItem {
   price: number;
   available: boolean;
   preparationTime: number;
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
+  createdAt: ISODate;
+  updatedAt: ISODate;
 }
 
 export interface CartItem {
@@ -91,7 +92,7 @@ export interface Cart {
   cafeteriaId: string | null;
   items: CartItem[];
   subtotal: number;
-  updatedAt: Timestamp;
+  updatedAt: ISODate;
 }
 
 export interface OrderItem {
@@ -122,8 +123,8 @@ export interface Order {
   approvedBy: string | null;
   rejectedBy: string | null;
   rejectionReason: string | null;
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
+  createdAt: ISODate;
+  updatedAt: ISODate;
 }
 
 export interface AppNotification {
@@ -134,7 +135,7 @@ export interface AppNotification {
   type: NotificationType;
   isRead: boolean;
   orderId: string | null;
-  createdAt: Timestamp;
+  createdAt: ISODate;
 }
 
 export interface SystemSettings {
@@ -144,7 +145,7 @@ export interface SystemSettings {
   notificationsEnabled: boolean;
   serviceChargeEnabled: boolean;
   serviceChargeAmount: number;
-  updatedAt: Timestamp;
+  updatedAt: ISODate;
 }
 
 // ---------------------------------------------------------------------------

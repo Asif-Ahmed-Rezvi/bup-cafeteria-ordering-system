@@ -5,7 +5,7 @@ import { useManagerOrders } from "@/hooks/useManagerOrders";
 import { StatCard } from "@/components/dashboard-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select } from "@/components/ui/select";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, toDate } from "@/lib/utils";
 import {
   ORDER_STATUS_LABELS,
   type OrderStatus,
@@ -30,7 +30,7 @@ export default function ManagerReportsPage() {
   const data = React.useMemo(() => {
     const since = startOf(range);
     const inRange = orders.filter(
-      (o) => (o.createdAt?.toDate?.()?.getTime() ?? 0) >= since
+      (o) => (toDate(o.createdAt)?.getTime() ?? 0) >= since
     );
     const approved = inRange.filter((o) =>
       ["approved"].includes(o.paymentStatus)

@@ -19,7 +19,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
-import { formatCurrency, formatDate, firebaseErrorMessage } from "@/lib/utils";
+import { formatCurrency, formatDate, errorMessage } from "@/lib/utils";
 import type { Order } from "@/lib/types";
 import { CheckCircle2, CreditCard, Phone, Hash, User } from "lucide-react";
 
@@ -40,7 +40,7 @@ export default function PaymentQueuePage() {
       const token = await approvePayment(order, cafeteria, user.uid);
       toast.success("Payment approved", `Pickup token ${token} generated.`);
     } catch (err) {
-      toast.error("Couldn't approve", firebaseErrorMessage(err));
+      toast.error("Couldn't approve", errorMessage(err));
     } finally {
       setBusyId(null);
     }
@@ -55,7 +55,7 @@ export default function PaymentQueuePage() {
       setRejectTarget(null);
       setReason("");
     } catch (err) {
-      toast.error("Couldn't reject", firebaseErrorMessage(err));
+      toast.error("Couldn't reject", errorMessage(err));
     } finally {
       setBusyId(null);
     }

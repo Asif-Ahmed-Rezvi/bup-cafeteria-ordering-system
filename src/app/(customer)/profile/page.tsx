@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/components/ui/toast";
 import {
-  firebaseErrorMessage,
+  errorMessage,
   isValidBdPhone,
 } from "@/lib/utils";
 import { User, LogOut } from "lucide-react";
@@ -46,7 +46,7 @@ export default function ProfilePage() {
       await updateUserProfile(user.uid, { name: name.trim(), phone: phone.trim() });
       toast.success("Profile updated");
     } catch (err) {
-      setError(firebaseErrorMessage(err));
+      setError(errorMessage(err));
     } finally {
       setSaving(false);
     }

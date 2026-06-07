@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import {
-  firebaseErrorMessage,
+  errorMessage,
   isValidBdPhone,
   isValidEmail,
 } from "@/lib/utils";
@@ -82,7 +82,7 @@ export default function ManagerStaffPage() {
       setForm({ name: "", email: "", phone: "", password: "" });
       await load();
     } catch (err) {
-      setError(firebaseErrorMessage(err));
+      setError(errorMessage(err));
     } finally {
       setSaving(false);
     }
@@ -93,7 +93,7 @@ export default function ManagerStaffPage() {
       await setUserActive(member.uid, !member.isActive);
       await load();
     } catch (err) {
-      toast.error("Couldn't update", firebaseErrorMessage(err));
+      toast.error("Couldn't update", errorMessage(err));
     }
   }
 

@@ -7,7 +7,7 @@ import { StatCard } from "@/components/dashboard-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, toDate } from "@/lib/utils";
 import type { Cafeteria, Order } from "@/lib/types";
 import { DollarSign, ShoppingBag, CheckCircle2, XCircle } from "lucide-react";
 
@@ -50,7 +50,7 @@ export default function SystemReportsPage() {
   const data = React.useMemo(() => {
     const since = startOf(range);
     const inRange = orders.filter(
-      (o) => (o.createdAt?.toDate?.()?.getTime() ?? 0) >= since
+      (o) => (toDate(o.createdAt)?.getTime() ?? 0) >= since
     );
     const approved = inRange.filter((o) => o.paymentStatus === "approved");
     const revenue = approved.reduce((s, o) => s + o.totalAmount, 0);

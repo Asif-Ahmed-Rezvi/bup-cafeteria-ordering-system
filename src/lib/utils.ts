@@ -1,7 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { Timestamp } from "firebase/firestore";
-import type { OrderStatus, PaymentStatus } from "@/lib/types";
+import type { ISODate, OrderStatus, PaymentStatus } from "@/lib/types";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -12,20 +11,23 @@ export function formatCurrency(amount: number): string {
   return `৳${Number(amount || 0).toFixed(2)}`;
 }
 
-export function formatDate(ts?: Timestamp | null): string {
-  if (!ts) return "—";
-  try {
-    const d = ts.toDate();
-    return d.toLocaleString("en-GB", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  } catch {
-    return "—";
-  }
+// Parse an API timestamp (ISO string) or Date into a Date, or null.
+export function toDate(value?: ISODate | Date | null): Date | null {
+  if (!value) return null;
+  const d = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+export function formatDate(value?: ISODate | Date | null): string {
+  const d = toDate(value);
+  if (!d) return "—";
+  return d.toLocaleString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -85,26 +87,10 @@ export const PAYMENT_STATUS_COLORS: Record<PaymentStatus, string> = {
   rejected: "bg-red-100 text-red-800 border-red-200",
 };
 
-// Map a Firebase error code to a user-friendly message.
-export function firebaseErrorMessage(err: unknown): string {
-  const code =
-    typeof err === "object" && err !== null && "code" in err
-      ? String((err as { code: unknown }).code)
-      : "";
-  const map: Record<string, string> = {
-    "auth/invalid-credential": "Invalid email or password.",
-    "auth/invalid-email": "Please enter a valid email address.",
-    "auth/user-disabled": "This account has been deactivated.",
-    "auth/user-not-found": "No account found with this email.",
-    "auth/wrong-password": "Incorrect password.",
-    "auth/email-already-in-use": "An account with this email already exists.",
-    "auth/weak-password": "Password should be at least 6 characters.",
-    "auth/too-many-requests": "Too many attempts. Please try again later.",
-    "auth/network-request-failed": "Network error. Check your connection.",
-    "permission-denied": "You don't have permission to perform this action.",
-    unavailable: "Service is temporarily unavailable. Please try again.",
-  };
-  if (map[code]) return map[code];
+// Turn any thrown value into a user-friendly message. API helpers throw Error
+// instances whose message is the server-provided reason.
+export function errorMessage(err: unknown): string {
   if (err instanceof Error && err.message) return err.message;
+  if (typeof err === "string" && err) return err;
   return "Something went wrong. Please try again.";
 }

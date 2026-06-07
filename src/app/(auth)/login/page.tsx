@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { login } from "@/services/authService";
-import { firebaseErrorMessage, isValidEmail } from "@/lib/utils";
+import { errorMessage, isValidEmail } from "@/lib/utils";
 import { ROLE_HOME } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,7 +23,7 @@ import { AlertCircle } from "lucide-react";
 function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const { user, loading: authLoading, profileResolved } = useAuth();
+  const { user, loading: authLoading, profileResolved, refresh } = useAuth();
   const toast = useToast();
 
   const [email, setEmail] = React.useState("");
@@ -54,10 +54,11 @@ function LoginForm() {
     setSubmitting(true);
     try {
       const profile = await login(email, password);
+      await refresh();
       toast.success(`Welcome back, ${profile.name.split(" ")[0]}!`);
       router.replace(ROLE_HOME[profile.role]);
     } catch (err) {
-      setError(firebaseErrorMessage(err));
+      setError(errorMessage(err));
     } finally {
       setSubmitting(false);
     }

@@ -24,7 +24,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
-import { firebaseErrorMessage } from "@/lib/utils";
+import { errorMessage } from "@/lib/utils";
 import type { Category } from "@/lib/types";
 import { Plus, Pencil, Trash2, Tags } from "lucide-react";
 
@@ -111,7 +111,7 @@ export default function ManagerCategoriesPage() {
       setDialogOpen(false);
       await load();
     } catch (err) {
-      setError(firebaseErrorMessage(err));
+      setError(errorMessage(err));
     } finally {
       setSaving(false);
     }
@@ -125,7 +125,7 @@ export default function ManagerCategoriesPage() {
       setDeleteTarget(null);
       await load();
     } catch (err) {
-      toast.error("Couldn't delete", firebaseErrorMessage(err));
+      toast.error("Couldn't delete", errorMessage(err));
     }
   }
 
