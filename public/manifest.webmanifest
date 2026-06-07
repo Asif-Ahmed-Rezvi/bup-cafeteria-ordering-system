@@ -1,0 +1,18 @@
+{
+  "name": "BUP Cafeteria — Food Ordering & Pickup",
+  "short_name": "BUP Cafeteria",
+  "description": "Order food from BUP cafeterias and collect with a pickup token.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
